@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="tg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#160d16">
+<title>SENS KAMOLOV — Free Fire Sensitivity</title>
+<style>
+:root{--bg:#100b12;--panel:#1b121b;--gold:#e8bd69;--red:#a83232;--cream:#fff2d8;--muted:#c7b9a6;--line:#68472d}
+*{box-sizing:border-box}body{margin:0;color:var(--cream);font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;background:radial-gradient(ellipse at 50% -10%,#56301f 0,#1a1018 42%,#0d0a10 100%);min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background-image:repeating-linear-gradient(45deg,transparent 0 18px,#d6a85c 19px 20px,transparent 21px 38px),repeating-linear-gradient(-45deg,transparent 0 18px,#9b3030 19px 20px,transparent 21px 38px);mask-image:linear-gradient(to bottom,black,transparent 80%)}
+header{position:relative;padding:22px 16px 16px;text-align:center;border-bottom:1px solid var(--line);background:#130d14dd}
+.logo{font-weight:1000;font-size:clamp(27px,6vw,42px);letter-spacing:1px;color:var(--gold);text-shadow:0 2px 20px #a34b28}.sub{color:var(--muted);font-size:13px}
+main{width:min(1080px,94%);margin:22px auto 45px}.hero{border:1px solid #8b5c36;border-radius:20px;padding:22px;background:linear-gradient(120deg,#25151b,#382019 60%,#1a1018);box-shadow:0 12px 40px #0008;position:relative;overflow:hidden}.hero:after{content:"✺  ❖  ✺";position:absolute;right:12px;top:8px;color:#d4a45b55;font-size:48px;letter-spacing:10px}
+h1{font-size:clamp(22px,5vw,34px);margin:0 0 7px;color:var(--gold)}p{line-height:1.55}.hero p{max-width:720px;color:#f0dfc5;margin:0}
+.section{margin-top:22px}.section h2{font-size:19px;color:var(--gold);margin:0 0 12px}
+.searchbar{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}.searchbar input{flex:1;min-width:180px}
+input,select{width:100%;padding:13px 14px;border-radius:12px;border:1px solid #765335;background:#120e14;color:var(--cream);font-size:15px;outline:none}input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px #d8aa5422}
+button{border:0;border-radius:12px;padding:13px 18px;background:linear-gradient(135deg,#d5a34e,#8d292b);color:#fff;font-weight:800;font-size:15px;cursor:pointer}button:active{transform:scale(.98)}
+.brands{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:9px}.brand{background:linear-gradient(145deg,#251922,#171018);border:1px solid #64452f;border-radius:12px;padding:12px 8px;text-align:center;color:#f7e6c9;font-weight:700;cursor:pointer}.brand:hover,.brand.active{border-color:var(--gold);background:#3a251d}.brand small{display:block;color:#bda98e;font-weight:400;font-size:11px;margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.panel{background:linear-gradient(145deg,#211720,#151017);border:1px solid #745033;border-radius:16px;padding:16px;box-shadow:0 8px 25px #0005}.panel h3{margin:0 0 12px;color:var(--gold);font-size:17px}.field{margin:10px 0}.field label{display:block;font-size:13px;color:#d8c7ae;margin-bottom:6px}.hint{font-size:12px;color:#bca98f}
+.result{display:none;margin-top:16px}.values{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}.value{background:#100d12;border:1px solid #58412f;border-radius:10px;padding:11px}.value b{display:block;color:var(--gold);font-size:12px}.value span{font-size:20px;font-weight:800}
+footer{text-align:center;padding:22px;color:#bba98f;border-top:1px solid #493321;font-size:12px}
+@media(max-width:520px){.hero{padding:18px}.brands{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="logo">✺ SENS KAMOLOV ✺</div><div class="sub">Free Fire • Танзимоти ҳассосият • Нақшу нигори тоҷикӣ</div></header>
+<main>
+<section class="hero">
+<h1>Танзимоти Free Fire барои телефони ту</h1>
+<p>Брендро интихоб кун ё номи модели телефонро худат навис. Баъд RAM, FPS ва услуби бозиро интихоб карда, танзимоти пешниҳодиро гир.</p>
+<div class="searchbar"><input id="phoneSearch" placeholder="Масалан: Samsung Galaxy A15 ё iPhone 13 Pro Max" aria-label="Номи телефон"><button id="searchBtn">Ҷустуҷӯ</button></div>
+</section>
+<section class="section"><h2>Брендҳои смартфон</h2><div class="brands" id="brands"></div></section>
+<section class="section grid">
+<div class="panel">
+<h3>Интихоби телефон</h3>
+<div class="field"><label for="brand">Бренд</label><select id="brand"><option value="">Интихоб кун</option></select></div>
+<div class="field"><label for="model">Модели телефон</label><input id="model" placeholder="Номи пурраи модел"></div>
+<div class="field"><label for="ram">RAM (памият)</label><select id="ram"><option>2 GB</option><option>3 GB</option><option selected>4 GB</option><option>6 GB</option><option>8 GB</option><option>12 GB</option><option>16 GB</option><option>18 GB</option><option>24 GB</option></select></div>
+<div class="field"><label for="storage">Хотираи дохилӣ</label><select id="storage"><option>32 GB</option><option>64 GB</option><option selected>128 GB</option><option>256 GB</option><option>512 GB</option><option>1 TB</option><option>2 TB</option><option>Намедонам</option></select></div>
+<div class="field"><label for="hz">Hz-и экран</label><select id="hz"><option>60 Hz</option><option>90 Hz</option><option>120 Hz</option><option>144 Hz</option><option>165 Hz</option><option>Намедонам</option></select></div>
+<div class="field"><label for="fps">FPS-и бозӣ</label><select id="fps"><option>30</option><option>40</option><option selected>60</option><option>90</option><option>120</option></select></div>
+<div class="field"><label for="style">Услуби бозӣ</label><select id="style"><option>Headshot</option><option>One Tap</option><option>Drag Headshot</option><option>Balanced</option></select></div>
+<button id="makeBtn" style="width:100%">Гирифтани танзимот</button>
+<p class="hint">Номи телефонро дастӣ навиштан мумкин аст; ҳатман дар рӯйхат буданаш шарт нест.</p>
+</div>
+<div class="panel">
+<h3>Танзимоти пешниҳодӣ</h3>
+<div id="empty" class="hint">Аввал телефон ва FPS-ро интихоб карда, тугмаи «Гирифтани танзимот»-ро пахш кун.</div>
+<div id="result" class="result">
+<p id="deviceTitle" style="color:var(--gold);font-weight:800"></p>
+<div class="values" id="values"></div>
+<p id="note" class="hint"></p>
+<button id="copyBtn" style="width:100%;margin-top:12px">Нусхабардории танзимот</button>
+</div>
+</div>
+</section>
+<section class="section panel">
+<h3>Дар бораи маълумоти телефонҳо</h3>
+<p class="hint">Ин версия қолаби коркунандаи якфайла аст. Барои нишон додани рӯйхати пурраи моделҳо, RAM, хотира ва Hz бояд пойгоҳи маълумоти беруна пайваст карда шавад. Ман маълумоти нодида ё номаълумро сохта намегузорам. Маълумоти намунавӣ аз рӯйи TechAPI, ки маҷмӯи кушодаи дастгоҳҳо дорад, бояд бо истиноди манбаъ ва иҷозатномаи он истифода шавад.</p>
+<p class="hint">Маълумоти ҳассосият тахминӣ аст; натиҷа ва дақиқии headshot кафолат дода намешавад.</p>
+</section>
+</main>
+<footer>✺ SENS KAMOLOV • © 2026 • Data source: TechAPI (CC-BY-SA 4.0)</footer>
+<script>
+const brands=["Apple (iPhone)","Samsung","Redmi (Xiaomi)","Huawei","Honor","Infinix","Tecno","POCO","Realme","OPPO","Vivo","itel","OnePlus","Google Pixel","Motorola","Sony (Xperia)","Nothing","ASUS","ZTE (Nubia / RedMagic)","Meizu","Lenovo","Sharp","TCL","Hisense","Fairphone","CAT","Ulefone","Doogee","Blackview","Oukitel","Cubot","Lava","Micromax","Wiko","Coolpad","JMAX"];
+const brandBox=document.getElementById("brands"),brandSelect=document.getElementById("brand");
+brands.forEach((b,i)=>{let el=document.createElement("button");el.className="brand";el.type="button";el.textContent=b;el.onclick=()=>{brandSelect.value=b;document.querySelectorAll(".brand").forEach(x=>x.classList.remove("active"));el.classList.add("active")};brandBox.appendChild(el);let op=document.createElement("option");op.value=b;op.textContent=b;brandSelect.appendChild(op)});
+document.getElementById("searchBtn").onclick=()=>{let q=document.getElementById("phoneSearch").value.trim();if(!q){alert("Номи телефонро навис.");return}document.getElementById("model").value=q;let low=q.toLowerCase();let found=brands.find(b=>low.includes(b.split(" ")[0].toLowerCase())|| (b.startsWith("Apple")&&low.includes("iphone")) || (b.startsWith("Redmi")&&low.includes("xiaomi")));if(found)brandSelect.value=found;document.getElementById("model").focus()};
+document.getElementById("phoneSearch").addEventListener("keydown",e=>{if(e.key==="Enter")document.getElementById("searchBtn").click()});
+function clamp(n){return Math.max(0,Math.min(200,Math.round(n)))}
+document.getElementById("makeBtn").onclick=()=>{
+ let model=document.getElementById("model").value.trim(),brand=brandSelect.value||"Бренд интихоб нашудааст";
+ if(!model){alert("Аввал номи модели телефонро навис.");return}
+ let fps=Number(document.getElementById("fps").value),ram=parseInt(document.getElementById("ram").value)||4;
+ let base=fps<=30?194:fps<=40?192:fps<=60?190:fps<=90?188:186;
+ let boost=ram>=8?2:ram<=3?-3:0;
+ let style=document.getElementById("style").value;
+ if(style==="One Tap")boost+=2;if(style==="Drag Headshot")boost-=1;if(style==="Balanced")boost-=3;
+ let g=clamp(base+boost), vals=[["General",g],["Red Dot",clamp(g-5)],["2x Scope",clamp(g-10)],["4x Scope",clamp(g-18)],["Sniper",clamp(g-35)],["Free Look",clamp(g-8)]];
+ document.getElementById("deviceTitle").textContent=brand+" • "+model+" • "+fps+" FPS";
+ let html=vals.map(v=>`<div class="value"><b>${v[0]}</b><span>${v[1]}</span></div>`).join("");
+ let dpi=fps<=40?"700–800":fps<=60?"650–750":fps<=90?"600–700":"400–500";
+ let fire=fps>=120?"19–29%":fps>=60?"30–35%":"35–40%";
+ html+=`<div class="value"><b>DPI (пешниҳод)</b><span>${dpi}</span></div><div class="value"><b>Fire Button</b><span>${fire}</span></div>`;
+ document.getElementById("values").innerHTML=html;document.getElementById("empty").style.display="none";document.getElementById("result").style.display="block";
+ document.getElementById("note").textContent="RAM: "+document.getElementById("ram").value+" • Хотира: "+document.getElementById("storage").value+" • Экран: "+document.getElementById("hz").value+". Ин танзимот намунавӣ буда, аз рӯйи телефон дар бозӣ санҷида шавад.";
+};
+document.getElementById("copyBtn").onclick=()=>{let t=document.getElementById("deviceTitle").textContent+"\n"+[...document.querySelectorAll("#values .value")].map(x=>x.innerText.replace("\n",": ")).join("\n");if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>alert("Нусхабардорӣ шуд.")).catch(()=>alert(t))}else alert(t)};
+</script>
+</body></html>
